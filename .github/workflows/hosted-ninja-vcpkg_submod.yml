@@ -16,6 +16,9 @@
 name: hosted-ninja-vcpkg_submod-autocache
 on:
   push:
+    branches:
+    - v11
+    - main
   pull_request:
     branches:
     - v11
@@ -23,6 +26,10 @@ on:
   workflow_dispatch:
   schedule:
   - cron: '41 5 * * *'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   job:
